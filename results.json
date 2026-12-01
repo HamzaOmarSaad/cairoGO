@@ -127,13 +127,116 @@
   },
   "local_k": {
     "k_selected_on": "train_only",
-    "n_resamples": null,
-    "delta_cost_mean": null,
-    "delta_cost_std": null,
-    "claim": "improves / no difference / worse",
-    "mean_k_by_zone_type": {},
-    "failure_case_trip_ids": [],
-    "failure_reasons": []
+    "n_resamples": 5,
+    "delta_cost_mean": -0.015525812619502876,
+    "delta_cost_std": 0.012434474123740987,
+    "claim": "no difference",
+    "mean_k_by_zone_type": {
+      "airport": 5.5260663507109005,
+      "downtown": 5.517241379310345,
+      "midtown": 12.739027998465838,
+      "new_city": 6.682984404628304,
+      "suburb": 6.802867383512544
+    },
+    "failure_case_trip_ids": [
+      130462,
+      130475,
+      130479
+    ],
+    "failure_reasons": [
+      "Trip 130462 is a false positive: its three nearby training consensus values [1.0, 1.0, 1.0] averaged to p=1.000, but the observed failure label was 0; local neighbours did not match this outcome.",
+      "Trip 130475 is a false positive: its three nearby training consensus values [1.0, 1.0, 1.0] averaged to p=1.000, but the observed failure label was 0; local neighbours did not match this outcome.",
+      "Trip 130479 is a false positive: its three nearby training consensus values [1.0, 1.0, 1.0] averaged to p=1.000, but the observed failure label was 0; local neighbours did not match this outcome."
+    ],
+    "k_grid": [
+      3,
+      5,
+      9,
+      15,
+      25
+    ],
+    "local_neighbourhood_size": 30,
+    "prediction_neighbours": 3,
+    "threshold": 0.2,
+    "cost_definition": "(4*FN + FP)/n",
+    "fold_results": [
+      {
+        "fold": 1,
+        "train_n": 19623,
+        "validation_n": 2615,
+        "train_end": "2026-07-25T21:42:49",
+        "validation_start": "2026-07-25T21:45:41",
+        "validation_end": "2026-08-05T18:51:24",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.3216633542271824,
+        "fixed_cost": 0.35372848948374763,
+        "local_k_cost": 0.3227533460803059,
+        "delta_cost_local_minus_fixed": -0.030975143403441707,
+        "local_recall_at_15": 0.5588235294117647,
+        "fixed_recall_at_15": 0.5692041522491349
+      },
+      {
+        "fold": 2,
+        "train_n": 22238,
+        "validation_n": 2615,
+        "train_end": "2026-08-05T18:51:24",
+        "validation_start": "2026-08-05T18:52:17",
+        "validation_end": "2026-08-16T05:57:33",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.3242647720118716,
+        "fixed_cost": 0.33690248565965586,
+        "local_k_cost": 0.3326959847036329,
+        "delta_cost_local_minus_fixed": -0.004206500956022985,
+        "local_recall_at_15": 0.5525846702317291,
+        "fixed_recall_at_15": 0.5561497326203209
+      },
+      {
+        "fold": 3,
+        "train_n": 24853,
+        "validation_n": 2615,
+        "train_end": "2026-08-16T05:57:33",
+        "validation_start": "2026-08-16T06:00:22",
+        "validation_end": "2026-08-26T09:53:47",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.3222146219772261,
+        "fixed_cost": 0.312810707456979,
+        "local_k_cost": 0.30975143403441685,
+        "delta_cost_local_minus_fixed": -0.0030592734225621254,
+        "local_recall_at_15": 0.5756013745704467,
+        "fixed_recall_at_15": 0.5738831615120275
+      },
+      {
+        "fold": 4,
+        "train_n": 27468,
+        "validation_n": 2615,
+        "train_end": "2026-08-26T09:53:47",
+        "validation_start": "2026-08-26T09:55:22",
+        "validation_end": "2026-09-05T08:19:31",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.31877093344983254,
+        "fixed_cost": 0.3151051625239006,
+        "local_k_cost": 0.30095602294455065,
+        "delta_cost_local_minus_fixed": -0.014149139579349934,
+        "local_recall_at_15": 0.5974264705882353,
+        "fixed_recall_at_15": 0.6011029411764706
+      },
+      {
+        "fold": 5,
+        "train_n": 30083,
+        "validation_n": 2615,
+        "train_end": "2026-09-05T08:19:31",
+        "validation_start": "2026-09-05T08:23:59",
+        "validation_end": "2026-09-15T23:51:33",
+        "best_fixed_k": 15,
+        "fixed_k_training_loo_cost": 0.31632483462420635,
+        "fixed_cost": 0.3326959847036329,
+        "local_k_cost": 0.30745697896749524,
+        "delta_cost_local_minus_fixed": -0.025239005736137632,
+        "local_recall_at_15": 0.6025641025641025,
+        "fixed_recall_at_15": 0.5961538461538461
+      }
+    ],
+    "interpretation": "Midtown has the largest mean k_i (12.74) versus 5.52-6.80 in the other zone types; this suggests its training-only local neighbourhood errors favored wider voting, a descriptive pattern rather than a causal zone effect."
   },
   "segment_interpretations": {
     "0": "Cluster 0, frequent riders: 836 customers (15.5%); average 13.73 requests, failure rate 22.4%, fare EGP 99.0, distance 10.3 km.",
