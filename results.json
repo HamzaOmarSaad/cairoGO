@@ -1,7 +1,7 @@
 {
   "team_id": "20230271",
   "version": 21,
-  "self_reported_holdout_recall": null,
+  "self_reported_holdout_recall": 0.6544061302681993,
   "join": {
     "unmatched_before": 0.0853600054805782,
     "unmatched_zones": [
@@ -87,12 +87,43 @@
       "best_by_auc": "hgb",
       "best_by_recall_at_15": "hgb",
       "best_by_cost": "hgb"
+    },
+    "final_model": "hgb",
+    "calibration": {
+      "method_tested": "Platt sigmoid scaling",
+      "applied": false,
+      "selection_rule": "Apply only if independent validation Brier score improves.",
+      "base_model_train_n": 22888,
+      "calibration_n": 3270,
+      "validation_brier_uncalibrated": 0.07027334834923818,
+      "validation_brier_calibrated": 0.07132585079910538,
+      "validation_auc_calibrated": 0.9297466580304243,
+      "validation_recall_at_15_calibrated": 0.6544061302681993,
+      "holdout_recall_is_estimate": true,
+      "hidden_holdout_labels_used": false
     }
   },
   "knn_scaling": "scaled or unscaled",
   "investigation": {
-    "recall_before_fix": null,
-    "recall_after_fix": null
+    "recall_before_fix": 0.6280587275693311,
+    "recall_after_fix": 0.6835236541598695,
+    "metric": "Recall among failures in the highest-risk floor(15% of recent_labelled requests).",
+    "cause": "est_fare changes from EGP to piastres beginning 2026-09-02.",
+    "repair": "divide est_fare by 100 for request_ts on or after 2026-09-02 before prediction.",
+    "training_n": 29194,
+    "recent_n": 3504,
+    "before": {
+      "recall_at_15": 0.6280587275693311,
+      "auc": 0.9072271317352666,
+      "brier": 0.08579341759677069
+    },
+    "after": {
+      "recall_at_15": 0.6835236541598695,
+      "auc": 0.9230164153476249,
+      "brier": 0.07298480100850384
+    },
+    "recall_change": 0.055464926590538366,
+    "same_model_and_rows": true
   },
   "local_k": {
     "k_selected_on": "train_only",
@@ -105,7 +136,10 @@
     "failure_reasons": []
   },
   "segment_interpretations": {
-    "0": "one sentence of at least 8 words with the numbers that justify it"
+    "0": "Cluster 0, frequent riders: 836 customers (15.5%); average 13.73 requests, failure rate 22.4%, fare EGP 99.0, distance 10.3 km.",
+    "1": "Cluster 1, occasional lower-failure riders: 2,516 customers (46.6%); average 3.87 requests, failure rate 6.8%, fare EGP 86.6, distance 8.3 km.",
+    "2": "Cluster 2, high-failure riders: 1,105 customers (20.5%); average 3.91 requests, failure rate 62.4%, fare EGP 91.1, distance 13.1 km.",
+    "3": "Cluster 3, long-distance premium riders: 945 customers (17.5%); average 3.87 requests, failure rate 13.2%, fare EGP 164.0, distance 17.3 km."
   },
   "review_disagreements": [
     {
@@ -124,15 +158,87 @@
     "method": "kmeans",
     "k": 4,
     "features": [
-      "log_trips",
-      "mean_fare",
-      "night_share",
-      "cash_share"
+      "request_count",
+      "failure_rate",
+      "mean_fare_egp",
+      "mean_distance_km"
     ],
     "scaled": true,
-    "silhouette": 0.0,
-    "stability_ari": 0.0,
-    "stability_method": "mean ARI between 5 random seeds"
+    "silhouette": 0.3169294354061723,
+    "stability_ari": 0.9913982423296333,
+    "stability_method": "mean ARI between selected labels and KMeans reruns for seeds [7, 17, 42, 99, 2026]",
+    "candidate_diagnostics": [
+      {
+        "k": 2,
+        "silhouette": 0.30660650978104054,
+        "min_cluster_share": 0.28526471677156606,
+        "max_cluster_share": 0.7147352832284339,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 3,
+        "silhouette": 0.2929920474120788,
+        "min_cluster_share": 0.19270640503517217,
+        "max_cluster_share": 0.5566456867826731,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 4,
+        "silhouette": 0.3169294354061723,
+        "min_cluster_share": 0.15475749722325063,
+        "max_cluster_share": 0.4657534246575342,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 5,
+        "silhouette": 0.2746974897274529,
+        "min_cluster_share": 0.08774527952610145,
+        "max_cluster_share": 0.3287671232876712,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 6,
+        "silhouette": 0.2898422749425008,
+        "min_cluster_share": 0.06053313587560163,
+        "max_cluster_share": 0.3059977786005183,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 7,
+        "silhouette": 0.2808917681578745,
+        "min_cluster_share": 0.058126619770455384,
+        "max_cluster_share": 0.2471306923361718,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 8,
+        "silhouette": 0.27659940988209913,
+        "min_cluster_share": 0.04627915586819696,
+        "max_cluster_share": 0.21566086634579784,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 9,
+        "silhouette": 0.2866494273990891,
+        "min_cluster_share": 0.035357275083302483,
+        "max_cluster_share": 0.20048130322102925,
+        "valid_size_constraints": true
+      },
+      {
+        "k": 10,
+        "silhouette": 0.278520021965434,
+        "min_cluster_share": 0.028693076638282116,
+        "max_cluster_share": 0.18048870788596816,
+        "valid_size_constraints": true
+      }
+    ],
+    "cluster_sizes": {
+      "0": 836,
+      "1": 2516,
+      "2": 1105,
+      "3": 945
+    },
+    "unit_repair": "est_fare values from 2026-09-02 onward divided by 100 before aggregation"
   },
   "decision": {
     "rules_version": "V4",
