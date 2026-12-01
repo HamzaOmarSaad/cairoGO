@@ -1,0 +1,190 @@
+{
+  "team_id": "20230271",
+  "version": 21,
+  "self_reported_holdout_recall": null,
+  "join": {
+    "unmatched_before": 0.0853600054805782,
+    "unmatched_zones": [
+      "Downtown",
+      "Qalyub"
+    ],
+    "fix": "Map canonical and legacy pickup_zone labels to zone_id; no pickup rows remain unmatched."
+  },
+  "shift": {
+    "field": "est_fare",
+    "day_estimate": "2026-09-02"
+  },
+  "leakage": {
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "fare_final",
+      "support_ticket_flag"
+    ],
+    "single_feature_auc": {
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "fare_final": 1.0,
+      "support_ticket_flag": 0.614893
+    }
+  },
+  "mnar": {
+    "weather_missing_share": 0.02188805919024457,
+    "weather_missing_fail_diff": 0.04047385149434321,
+    "rating_missing_share": 0.10395971775022265,
+    "rating_missing_fail_diff": 0.04962885378498605,
+    "interpretation": "informative"
+  },
+  "confounding": {
+    "global_slope": -0.25284301775069296,
+    "within_slope": 0.4689748175816691,
+    "confounder": "pickup_zone_type"
+  },
+  "validation": {
+    "logistic": {
+      "auc": 0.8242168282302657,
+      "recall_at_15": 0.3800766283524904,
+      "brier": 0.17599704500746266,
+      "cost": 4217.0
+    },
+    "hgb": {
+      "auc": 0.9305710532190129,
+      "recall_at_15": 0.6528735632183909,
+      "brier": 0.07057483144240947,
+      "cost": 2793.0
+    },
+    "knn_fixed": {
+      "auc": 0.8943409925091578,
+      "recall_at_15": 0.5938697318007663,
+      "brier": 0.09099010232592697,
+      "cost": 3101.0
+    },
+    "local_k": {
+      "auc": null,
+      "recall_at_15": null,
+      "brier": null,
+      "cost": null
+    },
+    "nn": {
+      "auc": 0.9235602542568256,
+      "recall_at_15": 0.639080459770115,
+      "brier": 0.07594241958725152,
+      "cost": 2865.0,
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "early_stopping": true
+    },
+    "comparison": {
+      "split": "chronological 80/20; shared validation rows",
+      "train_n": 26158,
+      "validation_n": 6540,
+      "validation_start": "2026-08-21T07:21:42",
+      "validation_end": "2026-09-15T23:51:33",
+      "recall_at_15_definition": "Recall among failures in the highest-risk floor(15% of validation requests).",
+      "cost_definition": "1 per reviewed request plus 4 per unreviewed failure; review capacity is 15%.",
+      "best_by_auc": "hgb",
+      "best_by_recall_at_15": "hgb",
+      "best_by_cost": "hgb"
+    }
+  },
+  "knn_scaling": "scaled or unscaled",
+  "investigation": {
+    "recall_before_fix": null,
+    "recall_after_fix": null
+  },
+  "local_k": {
+    "k_selected_on": "train_only",
+    "n_resamples": null,
+    "delta_cost_mean": null,
+    "delta_cost_std": null,
+    "claim": "improves / no difference / worse",
+    "mean_k_by_zone_type": {},
+    "failure_case_trip_ids": [],
+    "failure_reasons": []
+  },
+  "segment_interpretations": {
+    "0": "one sentence of at least 8 words with the numbers that justify it"
+  },
+  "review_disagreements": [
+    {
+      "review_id": null,
+      "nb_pred": "",
+      "svm_pred": "",
+      "why": ""
+    }
+  ],
+  "nn_scaling": {
+    "auc_scaled": null,
+    "auc_unscaled": null
+  },
+  "nn_decision": "deploy or do_not_deploy",
+  "segmentation": {
+    "method": "kmeans",
+    "k": 4,
+    "features": [
+      "log_trips",
+      "mean_fare",
+      "night_share",
+      "cash_share"
+    ],
+    "scaled": true,
+    "silhouette": 0.0,
+    "stability_ari": 0.0,
+    "stability_method": "mean ARI between 5 random seeds"
+  },
+  "decision": {
+    "rules_version": "V4",
+    "policy_name": "",
+    "public_holdout": {
+      "n_requests": 0,
+      "capacity": 0,
+      "budget": 0,
+      "n_actions": 0,
+      "total_cost": 0,
+      "est_benefit": {
+        "no_action": 0,
+        "top_risk_contact": 0,
+        "cost_aware": 0,
+        "proposed": 0
+      }
+    },
+    "segments_analysis": {
+      "validation": "",
+      "policy_without_segments_sim": 0,
+      "policy_with_segments_sim": 0,
+      "difference": 0,
+      "difference_std": 0,
+      "claim": "no_difference",
+      "explanation": "",
+      "segment_table": [
+        {
+          "cluster": 0,
+          "n_requests": 0,
+          "mean_est_loss": 0,
+          "share_actioned": 0
+        }
+      ]
+    },
+    "calibration": {
+      "method": "",
+      "split": "",
+      "brier_before": 0,
+      "brier_after": 0
+    },
+    "uncertainty": {
+      "metric": "recall_at_15",
+      "point": 0,
+      "ci_low": 0,
+      "ci_high": 0,
+      "method": "bootstrap",
+      "n_resamples": 200
+    },
+    "error_by_group": {
+      "group": "pickup_zone_type",
+      "miss_rate": {},
+      "worst_group": ""
+    }
+  }
+}
