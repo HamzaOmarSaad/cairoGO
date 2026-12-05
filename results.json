@@ -20,14 +20,12 @@
       "actual_trip_time_min",
       "cancel_reason",
       "fare_final",
-      "trip_rating",
       "support_ticket_flag"
     ],
     "single_feature_auc": {
       "actual_trip_time_min": 1.0,
       "cancel_reason": 1.0,
       "fare_final": 1.0,
-      "trip_rating": null,
       "support_ticket_flag": 0.614893
     }
   },
