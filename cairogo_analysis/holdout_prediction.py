@@ -1,10 +1,11 @@
 """Fit the selected Task 3 model on all labelled rows and score holdout inputs."""
 from pathlib import Path
 import json
-
+import joblib
 import pandas as pd
 from sklearn.base import clone
 from sklearn.pipeline import Pipeline
+
 
 from .feature_repairs import repair_fare_units, repair_zone_names
 
@@ -27,6 +28,14 @@ def run_holdout_prediction(context, data_dir='data', results_path='results.json'
 
     holdout = pd.read_csv(data_path / 'holdout_inputs.csv')
     zones = pd.read_csv(data_path / 'zones.csv')
+
+    legacy = zones.loc[zones['legacy_name'].notna(), ['legacy_name', 'zone_name']]
+    joblib.dump({
+        'pipeline': final_pipeline,
+        'features': list(features),
+        'zone_aliases': dict(zip(legacy['legacy_name'], legacy['zone_name'])),
+        'fallback_p': float(all_labeled[target].astype(int).mean()),
+    }, Path(predictions_path).with_name('model.joblib'))
     holdout = repair_zone_names(holdout, zones)
     holdout = repair_fare_units(holdout)
 
