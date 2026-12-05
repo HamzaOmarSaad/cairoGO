@@ -18,7 +18,7 @@ def run_customer_segmentation(data_dir='data', results_path='results.json', segm
 
     SEGMENT_SEED = 42
     SEGMENT_KS = range(2, 11)
-    SEGMENT_SEEDS = [7, 17, 42, 99, 2026]
+    SEGMENT_SEEDS = [7, 17, 99, 2026, 2718]
 
     segment_trips = pd.read_csv(DATA / 'trips.csv')
     segment_trips['request_ts'] = pd.to_datetime(segment_trips['request_ts'], errors='coerce')
@@ -65,7 +65,8 @@ def run_customer_segmentation(data_dir='data', results_path='results.json', segm
     segment_labels = selected['labels']
     customer_profile['cluster'] = segment_labels.astype(int)
 
-    # Agreement of independently initialized fits with the selected seeded solution.
+    # Compare five fresh initializations with the selected solution; exclude
+    # SEGMENT_SEED so the selected fit is not counted as a perfect self-match.
     stability_ari = []
     for seed in SEGMENT_SEEDS:
         rerun = KMeans(n_clusters=selected_k, n_init=20, random_state=seed)
@@ -138,7 +139,7 @@ def run_customer_segmentation(data_dir='data', results_path='results.json', segm
             for diag in candidate_diagnostics
         ],
         'cluster_sizes': {str(int(k)): int(v) for k, v in customer_profile.cluster.value_counts().sort_index().items()},
-        'unit_repair': 'est_fare values from 2026-09-02 onward divided by 100 before aggregation',
+        'unit_repair': 'Shared repair function applied; trips.csv ends 2026-09-01, before the 2026-09-02 switch, so no est_fare values changed.',
     }
     results['segment_interpretations'] = cluster_names
     result_path.write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
