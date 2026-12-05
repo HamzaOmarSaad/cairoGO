@@ -246,10 +246,34 @@
   },
   "review_disagreements": [
     {
-      "review_id": null,
-      "nb_pred": "",
-      "svm_pred": "",
-      "why": ""
+      "review_id": "4dd8d3086e",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes latches onto dish-name words and isolated positive terms; SVM gives more weight to explicit overall disappointment."
+    },
+    {
+      "review_id": "a214daaeb0",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes notices freshness and fries vocabulary; SVM gives stronger weight to repeated soggy, greasy, and just-okay cues."
+    },
+    {
+      "review_id": "9cd880edeb",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes leans on favorable food comments, whereas SVM weighs repeated service delays and the staff's failure to apologize more heavily."
+    },
+    {
+      "review_id": "6c26ee6d01",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes is distracted by a positive cleanliness phrase, while SVM emphasizes repeated direct descriptions of an unclean restaurant."
+    },
+    {
+      "review_id": "7cb400f55e",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "Naive Bayes emphasizes dish names and a favorable flavor mention; SVM notices the lukewarm assessment and downgrades the review slightly."
     }
   ],
   "nn_scaling": {
@@ -268,8 +292,8 @@
     ],
     "scaled": true,
     "silhouette": 0.3169294354061723,
-    "stability_ari": 0.9913982423296333,
-    "stability_method": "mean ARI between selected labels and KMeans reruns for seeds [7, 17, 42, 99, 2026]",
+    "stability_ari": 0.9889040889259011,
+    "stability_method": "mean ARI between selected labels and KMeans reruns for seeds [7, 17, 99, 2026, 2718]",
     "candidate_diagnostics": [
       {
         "k": 2,
@@ -341,7 +365,7 @@
       "2": 1105,
       "3": 945
     },
-    "unit_repair": "est_fare values from 2026-09-02 onward divided by 100 before aggregation"
+    "unit_repair": "Shared repair function applied; trips.csv ends 2026-09-01, before the 2026-09-02 switch, so no est_fare values changed."
   },
   "decision": {
     "rules_version": "V4",
