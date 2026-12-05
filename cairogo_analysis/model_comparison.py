@@ -118,9 +118,10 @@ def run_model_comparison(data_dir='data', results_path='results.json'):
               f"Recall@15={comparison[name]['recall_at_15']:.4f} "
               f"Brier={comparison[name]['brier']:.4f} cost={comparison[name]['cost']:.0f}")
 
-    knn_name = max(('knn_scaled', 'knn_unscaled'), key=lambda name: comparison[name]['auc'] or -1)
+    best_knn_name = max(('knn_scaled', 'knn_unscaled'), key=lambda name: comparison[name]['auc'] or -1)
+    submitted_knn_name = 'knn_scaled'
     nn_name = max(('nn_scaled', 'nn_unscaled'), key=lambda name: comparison[name]['auc'] or -1)
-    other_names = ('logistic', 'hgb', knn_name)
+    other_names = ('logistic', 'hgb', best_knn_name)
     best_other_auc = max(comparison[name]['auc'] or -1 for name in other_names)
     best_other_recall = max(comparison[name]['recall_at_15'] for name in other_names)
     nn_deploy = (
@@ -130,7 +131,9 @@ def run_model_comparison(data_dir='data', results_path='results.json'):
     final_model_name = nn_name if nn_deploy else max(
         other_names, key=lambda name: comparison[name]['auc'] or -1)
 
-    print(f"KNN scaling choice by validation AUC: {'scaled' if knn_name == 'knn_scaled' else 'unscaled'}.")
+    print(f"KNN comparison: scaled AUC={comparison['knn_scaled']['auc']}; "
+          f"unscaled AUC={comparison['knn_unscaled']['auc']}.")
+    print('The submitted fixed-k KNN uses scaled features, as specified by Task 3.')
     print(f"NN comparison: scaled AUC={comparison['nn_scaled']['auc']}; "
           f"unscaled AUC={comparison['nn_unscaled']['auc']}; "
           f"decision={'deploy' if nn_deploy else 'do_not_deploy'} "
@@ -147,7 +150,7 @@ def run_model_comparison(data_dir='data', results_path='results.json'):
         key: comparison['hgb'][key] for key in ('auc', 'recall_at_15', 'brier', 'cost')}
     results['validation']['knn_fixed'] = {
         'k': 35,
-        **{key: comparison[knn_name][key] for key in ('auc', 'recall_at_15', 'brier', 'cost')},
+        **{key: comparison[submitted_knn_name][key] for key in ('auc', 'recall_at_15', 'brier', 'cost')},
     }
     results['validation']['nn'] = {
         'auc': comparison[nn_name]['auc'],
@@ -155,7 +158,7 @@ def run_model_comparison(data_dir='data', results_path='results.json'):
         'hidden_layers': [64, 32],
         'early_stopping': True,
     }
-    results['knn_scaling'] = 'scaled' if knn_name == 'knn_scaled' else 'unscaled'
+    results['knn_scaling'] = 'scaled'
     results['nn_scaling'] = {
         'auc_scaled': comparison['nn_scaled']['auc'],
         'auc_unscaled': comparison['nn_unscaled']['auc'],

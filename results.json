@@ -58,10 +58,10 @@
     },
     "knn_fixed": {
       "k": 35,
-      "auc": 0.9091702254571535,
-      "recall_at_15": 0.6291187739463602,
-      "brier": 0.0775962628890044,
-      "cost": 2917.0
+      "auc": 0.8943409925091578,
+      "recall_at_15": 0.5938697318007663,
+      "brier": 0.09099010232592697,
+      "cost": 3101.0
     },
     "local_k": {
       "auc": null,
@@ -79,7 +79,7 @@
       "early_stopping": true
     }
   },
-  "knn_scaling": "unscaled",
+  "knn_scaling": "scaled",
   "investigation": {
     "recall_before_fix": 0.6280587275693311,
     "recall_after_fix": 0.6835236541598695,
