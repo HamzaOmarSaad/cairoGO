@@ -8,7 +8,7 @@
       "Downtown",
       "Qalyub"
     ],
-    "fix": "Map canonical and legacy pickup_zone labels to zone_id; no pickup rows remain unmatched."
+    "fix": "Mapped legacy zone names to canonical names using zones.csv; unmatched after fixing: 0."
   },
   "shift": {
     "field": "est_fare",
