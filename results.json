@@ -1,14 +1,15 @@
 {
   "team_id": "20230271",
   "version": 21,
-  "self_reported_holdout_recall": 0.6544061302681993,
+  "self_reported_holdout_recall": 0.6528735632183909,
   "join": {
     "unmatched_before": 0.0853600054805782,
     "unmatched_zones": [
       "Downtown",
       "Qalyub"
     ],
-    "fix": "Mapped legacy zone names to canonical names using zones.csv; unmatched after fixing: 0."
+    "missing_pickup_zones": 0,
+    "fix": "Mapped legacy zone names to canonical names using zones.csv; unmatched nonmissing names after fixing: 0; missing pickup zones: 0."
   },
   "shift": {
     "field": "est_fare",
@@ -19,12 +20,14 @@
       "actual_trip_time_min",
       "cancel_reason",
       "fare_final",
+      "trip_rating",
       "support_ticket_flag"
     ],
     "single_feature_auc": {
       "actual_trip_time_min": 1.0,
       "cancel_reason": 1.0,
       "fare_final": 1.0,
+      "trip_rating": null,
       "support_ticket_flag": 0.614893
     }
   },
@@ -54,10 +57,11 @@
       "cost": 2793.0
     },
     "knn_fixed": {
-      "auc": 0.8943409925091578,
-      "recall_at_15": 0.5938697318007663,
-      "brier": 0.09099010232592697,
-      "cost": 3101.0
+      "k": 35,
+      "auc": 0.9091702254571535,
+      "recall_at_15": 0.6291187739463602,
+      "brier": 0.0775962628890044,
+      "cost": 2917.0
     },
     "local_k": {
       "auc": null,
@@ -68,42 +72,14 @@
     "nn": {
       "auc": 0.9235602542568256,
       "recall_at_15": 0.639080459770115,
-      "brier": 0.07594241958725152,
-      "cost": 2865.0,
       "hidden_layers": [
         64,
         32
       ],
       "early_stopping": true
-    },
-    "comparison": {
-      "split": "chronological 80/20; shared validation rows",
-      "train_n": 26158,
-      "validation_n": 6540,
-      "validation_start": "2026-08-21T07:21:42",
-      "validation_end": "2026-09-15T23:51:33",
-      "recall_at_15_definition": "Recall among failures in the highest-risk floor(15% of validation requests).",
-      "cost_definition": "1 per reviewed request plus 4 per unreviewed failure; review capacity is 15%.",
-      "best_by_auc": "hgb",
-      "best_by_recall_at_15": "hgb",
-      "best_by_cost": "hgb"
-    },
-    "final_model": "hgb",
-    "calibration": {
-      "method_tested": "Platt sigmoid scaling",
-      "applied": false,
-      "selection_rule": "Apply only if independent validation Brier score improves.",
-      "base_model_train_n": 22888,
-      "calibration_n": 3270,
-      "validation_brier_uncalibrated": 0.07027334834923818,
-      "validation_brier_calibrated": 0.07132585079910538,
-      "validation_auc_calibrated": 0.9297466580304243,
-      "validation_recall_at_15_calibrated": 0.6544061302681993,
-      "holdout_recall_is_estimate": true,
-      "hidden_holdout_labels_used": false
     }
   },
-  "knn_scaling": "scaled or unscaled",
+  "knn_scaling": "unscaled",
   "investigation": {
     "recall_before_fix": 0.6280587275693311,
     "recall_after_fix": 0.6835236541598695,
@@ -277,10 +253,10 @@
     }
   ],
   "nn_scaling": {
-    "auc_scaled": null,
-    "auc_unscaled": null
+    "auc_scaled": 0.9235602542568256,
+    "auc_unscaled": 0.9163443079479046
   },
-  "nn_decision": "deploy or do_not_deploy",
+  "nn_decision": "do_not_deploy",
   "segmentation": {
     "method": "kmeans",
     "k": 4,
