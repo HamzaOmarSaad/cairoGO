@@ -47,7 +47,7 @@
     "logistic": {
       "auc": 0.8242168282302657,
       "recall_at_15": 0.3800766283524904,
-      "brier": 0.17599704500746266,
+      "brier": 0.1759970450074645,
       "cost": 4217.0
     },
     "hgb": {
@@ -58,9 +58,9 @@
     },
     "knn_fixed": {
       "k": 35,
-      "auc": 0.8943409925091578,
+      "auc": 0.8943322098899611,
       "recall_at_15": 0.5938697318007663,
-      "brier": 0.09099010232592697,
+      "brier": 0.09099449211144875,
       "cost": 3101.0
     },
     "local_k": {
@@ -104,15 +104,15 @@
   "local_k": {
     "k_selected_on": "train_only",
     "n_resamples": 5,
-    "delta_cost_mean": -0.015525812619502876,
-    "delta_cost_std": 0.012434474123740987,
+    "delta_cost_mean": -0.01644359464627152,
+    "delta_cost_std": 0.013072018841405127,
     "claim": "no difference",
     "mean_k_by_zone_type": {
-      "airport": 5.5260663507109005,
-      "downtown": 5.517241379310345,
-      "midtown": 12.739027998465838,
-      "new_city": 6.682984404628304,
-      "suburb": 6.802867383512544
+      "airport": 4.731553056921996,
+      "downtown": 4.3289725269195936,
+      "midtown": 11.495811636857596,
+      "new_city": 5.48283570174038,
+      "suburb": 5.767788196359625
     },
     "failure_case_trip_ids": [
       130462,
@@ -120,9 +120,9 @@
       130479
     ],
     "failure_reasons": [
-      "Trip 130462 is a false positive: its three nearby training consensus values [1.0, 1.0, 1.0] averaged to p=1.000, but the observed failure label was 0; local neighbours did not match this outcome.",
-      "Trip 130475 is a false positive: its three nearby training consensus values [1.0, 1.0, 1.0] averaged to p=1.000, but the observed failure label was 0; local neighbours did not match this outcome.",
-      "Trip 130479 is a false positive: its three nearby training consensus values [1.0, 1.0, 1.0] averaged to p=1.000, but the observed failure label was 0; local neighbours did not match this outcome."
+      "Trip 130462 was a false positive (actual 0, p_fail 1.000) because its 3 nearest neighbours all had consensus at or above the 0.2 threshold, and its eta_estimate_min (6.1) was 15% away from the neighbour median (5.2).",
+      "Trip 130475 was a false positive (actual 0, p_fail 1.000) because its 3 nearest neighbours all had consensus at or above the 0.2 threshold, and its distance_km (9.13) was 4% away from the neighbour median (9.54).",
+      "Trip 130479 was a false positive (actual 0, p_fail 1.000) because its 3 nearest neighbours all had consensus at or above the 0.2 threshold, and its eta_estimate_min (6.3) was 5% away from the neighbour median (6)."
     ],
     "k_grid": [
       3,
@@ -146,9 +146,9 @@
         "best_fixed_k": 9,
         "fixed_k_training_loo_cost": 0.3216633542271824,
         "fixed_cost": 0.35372848948374763,
-        "local_k_cost": 0.3227533460803059,
-        "delta_cost_local_minus_fixed": -0.030975143403441707,
-        "local_recall_at_15": 0.5588235294117647,
+        "local_k_cost": 0.3204588910133843,
+        "delta_cost_local_minus_fixed": -0.033269598470363315,
+        "local_recall_at_15": 0.5640138408304498,
         "fixed_recall_at_15": 0.5692041522491349
       },
       {
@@ -161,9 +161,9 @@
         "best_fixed_k": 9,
         "fixed_k_training_loo_cost": 0.3242647720118716,
         "fixed_cost": 0.33690248565965586,
-        "local_k_cost": 0.3326959847036329,
-        "delta_cost_local_minus_fixed": -0.004206500956022985,
-        "local_recall_at_15": 0.5525846702317291,
+        "local_k_cost": 0.33422562141491396,
+        "delta_cost_local_minus_fixed": -0.0026768642447418944,
+        "local_recall_at_15": 0.5490196078431373,
         "fixed_recall_at_15": 0.5561497326203209
       },
       {
@@ -176,8 +176,8 @@
         "best_fixed_k": 9,
         "fixed_k_training_loo_cost": 0.3222146219772261,
         "fixed_cost": 0.312810707456979,
-        "local_k_cost": 0.30975143403441685,
-        "delta_cost_local_minus_fixed": -0.0030592734225621254,
+        "local_k_cost": 0.3089866156787763,
+        "delta_cost_local_minus_fixed": -0.0038240917782026984,
         "local_recall_at_15": 0.5756013745704467,
         "fixed_recall_at_15": 0.5738831615120275
       },
@@ -191,9 +191,9 @@
         "best_fixed_k": 9,
         "fixed_k_training_loo_cost": 0.31877093344983254,
         "fixed_cost": 0.3151051625239006,
-        "local_k_cost": 0.30095602294455065,
-        "delta_cost_local_minus_fixed": -0.014149139579349934,
-        "local_recall_at_15": 0.5974264705882353,
+        "local_k_cost": 0.2956022944550669,
+        "delta_cost_local_minus_fixed": -0.019502868068833668,
+        "local_recall_at_15": 0.59375,
         "fixed_recall_at_15": 0.6011029411764706
       },
       {
@@ -206,13 +206,13 @@
         "best_fixed_k": 15,
         "fixed_k_training_loo_cost": 0.31632483462420635,
         "fixed_cost": 0.3326959847036329,
-        "local_k_cost": 0.30745697896749524,
-        "delta_cost_local_minus_fixed": -0.025239005736137632,
+        "local_k_cost": 0.30975143403441685,
+        "delta_cost_local_minus_fixed": -0.022944550669216024,
         "local_recall_at_15": 0.6025641025641025,
         "fixed_recall_at_15": 0.5961538461538461
       }
     ],
-    "interpretation": "Midtown has the largest mean k_i (12.74) versus 5.52-6.80 in the other zone types; this suggests its training-only local neighbourhood errors favored wider voting, a descriptive pattern rather than a causal zone effect."
+    "interpretation": "midtown has the highest mean selected k_i (11.50), while downtown has the lowest (4.33). This is a descriptive difference in locally selected neighbourhood sizes, not evidence of a causal zone effect."
   },
   "segment_interpretations": {
     "0": "Cluster 0, frequent riders: 836 customers (15.5%); average 13.73 requests, failure rate 22.4%, fare EGP 99.0, distance 10.3 km.",
