@@ -5,6 +5,22 @@ import pandas as pd
 
 FARE_UNIT_CHANGE_DATE = pd.Timestamp('2026-09-02')
 
+def repair_zone_names(frame, zones, columns=('pickup_zone', 'dropoff_zone'), copy=True):
+    """Replace legacy zone labels with canonical names from ``zones.csv``.
+
+    ``frame`` and ``zones`` are DataFrames. The input frame is copied by
+    default, so the same helper can be used safely in audits and model inputs.
+    Missing labels and already-canonical labels are left unchanged.
+    """
+    repaired = frame.copy() if copy else frame
+    legacy = zones.loc[zones['legacy_name'].notna(), ['legacy_name', 'zone_name']]
+    aliases = dict(zip(legacy['legacy_name'], legacy['zone_name']))
+    for column in columns:
+        if column in repaired.columns:
+            repaired[column] = repaired[column].replace(aliases)
+    return repaired
+
+
 def repair_fare_units(frame, fare_col='est_fare', timestamp_col='request_ts', copy=True):
     """Convert post-change fare values from piastres to EGP once per raw input frame.
 
