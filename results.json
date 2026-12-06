@@ -199,55 +199,85 @@
   },
   "decision": {
     "rules_version": "V4",
-    "policy_name": "",
+    "policy_name": "marginal_efficiency_knapsack",
     "public_holdout": {
-      "n_requests": 0,
-      "capacity": 0,
-      "budget": 0,
-      "n_actions": 0,
-      "total_cost": 0,
+      "n_requests": 3059,
+      "capacity": 458,
+      "budget": 9177.0,
+      "n_actions": 458,
+      "total_cost": 9175.0,
       "est_benefit": {
-        "no_action": 0,
-        "top_risk_contact": 0,
-        "cost_aware": 0,
-        "proposed": 0
+        "no_action": 0.0,
+        "top_risk_contact": 4398.249921,
+        "cost_aware": 10958.758332,
+        "proposed": 11716.41026
       }
     },
     "segments_analysis": {
-      "validation": "",
-      "policy_without_segments_sim": 0,
-      "policy_with_segments_sim": 0,
-      "difference": 0,
-      "difference_std": 0,
-      "claim": "no_difference",
-      "explanation": "",
+      "validation": "recent_labelled_with_trips_only_history",
+      "policy_without_segments_sim": 8385.5,
+      "policy_with_segments_sim": 8123.5,
+      "difference": -262.0,
+      "difference_std": 125.6772,
+      "claim": "hurts",
+      "explanation": "Evaluating on recent_labelled with pre-period trips history produced a simulated benefit difference of -262.00 EGP (std 125.68 EGP), exceeding two standard deviations below zero (hurts) because arbitrary cluster IDs do not change the fixed action effectiveness rules.",
       "segment_table": [
         {
+          "cluster": -1,
+          "n_requests": 103,
+          "mean_est_loss": 52.5243,
+          "share_actioned": 0.0097
+        },
+        {
           "cluster": 0,
-          "n_requests": 0,
-          "mean_est_loss": 0,
-          "share_actioned": 0
+          "n_requests": 999,
+          "mean_est_loss": 167.3774,
+          "share_actioned": 0.1972
+        },
+        {
+          "cluster": 1,
+          "n_requests": 1121,
+          "mean_est_loss": 99.8573,
+          "share_actioned": 0.1124
+        },
+        {
+          "cluster": 2,
+          "n_requests": 425,
+          "mean_est_loss": 76.8235,
+          "share_actioned": 0.2
+        },
+        {
+          "cluster": 3,
+          "n_requests": 411,
+          "mean_est_loss": 102.6277,
+          "share_actioned": 0.1192
         }
       ]
     },
     "calibration": {
-      "method": "",
-      "split": "",
-      "brier_before": 0,
-      "brier_after": 0
+      "method": "isotonic",
+      "split": "chronological_50_50_split_of_recent_labelled",
+      "brier_before": 0.079761,
+      "brier_after": 0.077963
     },
     "uncertainty": {
       "metric": "recall_at_15",
-      "point": 0,
-      "ci_low": 0,
-      "ci_high": 0,
+      "point": 0.662316,
+      "ci_low": 0.622776,
+      "ci_high": 0.693669,
       "method": "bootstrap",
       "n_resamples": 200
     },
     "error_by_group": {
       "group": "pickup_zone_type",
-      "miss_rate": {},
-      "worst_group": ""
+      "miss_rate": {
+        "airport": 0.026316,
+        "downtown": 0.304878,
+        "midtown": 0.845714,
+        "new_city": 0.111111,
+        "suburb": 0.09009
+      },
+      "worst_group": "midtown"
     }
   }
 }
