@@ -1,15 +1,15 @@
 {
- "n_requests": 3059,
- "capacity": 458,
- "budget": 9177.0,
- "n_actions": 458,
- "actions_by_type": {
-  "NO_ACTION": 2601,
-  "CONTACT_CUSTOMER": 107,
-  "REASSIGN_DRIVER": 126,
-  "OFFER_INCENTIVE": 225
- },
- "total_cost": 9175.0,
- "est_benefit_total": 11716.41,
- "note": "estimated benefit under published assumptions - simulated, not observed profit"
+  "n_requests": 3059,
+  "capacity": 458,
+  "budget": 9177.0,
+  "n_actions": 458,
+  "actions_by_type": {
+    "NO_ACTION": 2601,
+    "OFFER_INCENTIVE": 225,
+    "REASSIGN_DRIVER": 126,
+    "CONTACT_CUSTOMER": 107
+  },
+  "total_cost": 9175.0,
+  "est_benefit_total": 11716.41,
+  "note": "estimated benefit under published assumptions - simulated, not observed profit"
 }

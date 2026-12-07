@@ -1,0 +1,35 @@
+{
+ "version": "V4",
+ "currency": "EGP",
+ "actions": {
+  "NO_ACTION": {
+   "cost": 0,
+   "effectiveness": 0.0,
+   "eligibility": "always"
+  },
+  "CONTACT_CUSTOMER": {
+   "cost": 5,
+   "effectiveness": 0.15,
+   "eligibility": "always"
+  },
+  "REASSIGN_DRIVER": {
+   "cost": 15,
+   "effectiveness": 0.35,
+   "eligibility": "eta_estimate_min is known and > 5"
+  },
+  "OFFER_INCENTIVE": {
+   "cost": 30,
+   "effectiveness": 0.55,
+   "eligibility": "always"
+  }
+ },
+ "loss": {
+  "base_loss": 50,
+  "per_completed_trip": 10,
+  "trip_cap": 15,
+  "history": "completed trips (request_failed == 0) of the same customer in trips.csv + recent_labelled.csv; unknown customer = 0"
+ },
+ "capacity_share": 0.15,
+ "budget_per_request": 3.0,
+ "tie_break": "sort by score descending, ties by trip_id ascending"
+}
