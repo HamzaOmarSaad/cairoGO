@@ -23,7 +23,6 @@ segments_df = pd.read_csv(ROOT / "segments.csv").set_index("customer_id")["clust
 hist_full = pd.read_csv(ROOT / "customer_history.csv").set_index("customer_id")["completed_trips"]
 dec_df = pd.read_csv(ROOT / "decisions.csv")
 
-# Helper: repair zone aliases & fare units cleanly (leakage-free)
 legacy = zones.loc[zones["legacy_name"].notna(), ["legacy_name", "zone_name"]]
 zone_map = dict(zip(legacy["legacy_name"], legacy["zone_name"]))
 
@@ -33,7 +32,6 @@ def clean_df(df):
         if col in d.columns:
             d[col] = d[col].replace(zone_map)
     if "est_fare" in d.columns:
-        # Convert piastres/cents if shifted (> 500 EGP)
         mask = d["est_fare"] > 500
         d.loc[mask, "est_fare"] = d.loc[mask, "est_fare"] / 100.0
     if "request_ts" in d.columns:
@@ -70,15 +68,13 @@ p_val = np.clip(val_pipe.predict_proba(recent_c[feat_cols])[:, 1], 0.0, 1.0)
 y_val = recent_c["request_failed"].to_numpy(int)
 n_val = len(recent_c)
 
-# Pre-period history from trips ONLY (no leakage from recent_labelled)
-hist_pre = trips[trips["request_failed"] == 0].groupby("customer_id").size()
+hist_pre = trips[trips["request_failed"] == 0].groupby("customer_id").size() 
 _, loss_val = pol_mod.est_loss(recent_c, hist_pre)
 
 
 val_clusters = recent_c["customer_id"].map(segments_df).fillna(-1).astype(int).to_numpy()
 acts_no_seg = pol_mod.proposed(recent_c, p_val, loss_val)
 
-# Segment-adjusted loss multiplier estimated on trips only
 trips_clusters = trips_c["customer_id"].map(segments_df).fillna(-1)
 seg_fail = trips_c.assign(cl=trips_clusters).groupby("cl")["request_failed"].mean()
 base_fail = trips_c["request_failed"].mean()
@@ -148,7 +144,6 @@ for _ in range(200):
     if not np.isnan(val_r):
         boot_r15.append(val_r)
 
-# Error by pickup_zone_type
 val_z = recent_c.merge(zones[["zone_name", "zone_type"]], left_on="pickup_zone", right_on="zone_name", how="left")
 val_z["zone_type"] = val_z["zone_type"].fillna("unknown")
 top_k_idx = np.lexsort((tids_val, -p_val))[:pol_mod.capacity(n_val)]

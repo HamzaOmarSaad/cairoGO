@@ -128,12 +128,8 @@ def proposed(req, p, loss):
     elig_map = {a: eligible(req, a) for a in paid_actions}
     ben_map = {a: eib(p, loss, a) for a in paid_actions}
 
-    # Build all valid (request_idx, action, benefit, cost) options
-    # Sort actions by cost ascending to evaluate upgrades cleanly
     sorted_acts = sorted(paid_actions, key=lambda x: COST[x])
 
-    # Greedy selection by benefit-to-cost efficiency (EIB / cost), allowing upgrades
-    # Step 1: pick highest EIB/cost action per request first
     best_eff_act = np.array(["NO_ACTION"] * n, dtype=object)
     best_eff = np.zeros(n, dtype=float)
     best_ben = np.zeros(n, dtype=float)
