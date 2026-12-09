@@ -1,7 +1,7 @@
 {
   "team_id": "20230271",
   "version": 21,
-  "self_reported_holdout_recall": 0.6528735632183909,
+  "self_reported_holdout_recall": 0.6544061302681993,
   "join": {
     "unmatched_before": 0.0853600054805782,
     "unmatched_zones": [
@@ -49,10 +49,10 @@
       "cost": 4217.0
     },
     "hgb": {
-      "auc": 0.9305710532190129,
-      "recall_at_15": 0.6528735632183909,
-      "brier": 0.07057483144240947,
-      "cost": 2793.0
+      "auc": 0.9303607826777474,
+      "recall_at_15": 0.6544061302681993,
+      "brier": 0.07051758745670943,
+      "cost": 2785.0
     },
     "knn_fixed": {
       "k": 35,
@@ -62,10 +62,10 @@
       "cost": 3101.0
     },
     "local_k": {
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "auc": 0.8967348337073335,
+      "recall_at_15": 0.5766556897182583,
+      "brier": 0.09220151875745276,
+      "cost": 4103.0
     },
     "nn": {
       "auc": 0.9235602542568256,
@@ -79,18 +79,138 @@
   },
   "knn_scaling": "scaled",
   "investigation": {
-    "recall_before_fix": null,
-    "recall_after_fix": null
+    "recall_before_fix": 0.6150081566068516,
+    "recall_after_fix": 0.6818923327895595,
+    "metric": "Recall among failures in the highest-risk floor(15% of recent_labelled requests).",
+    "cause": "est_fare changes from EGP to piastres beginning 2026-09-02.",
+    "repair": "divide est_fare by 100 for request_ts on or after 2026-09-02 before prediction.",
+    "training_n": 29194,
+    "recent_n": 3504,
+    "before": {
+      "recall_at_15": 0.6150081566068516,
+      "auc": 0.9033988024938734,
+      "brier": 0.09388946610545007
+    },
+    "after": {
+      "recall_at_15": 0.6818923327895595,
+      "auc": 0.9230457576898098,
+      "brier": 0.07301150712135808
+    },
+    "recall_change": 0.06688417618270792,
+    "same_model_and_rows": true
   },
   "local_k": {
     "k_selected_on": "train_only",
-    "n_resamples": null,
-    "delta_cost_mean": null,
-    "delta_cost_std": null,
-    "claim": "improves / no difference / worse",
-    "mean_k_by_zone_type": {},
-    "failure_case_trip_ids": [],
-    "failure_reasons": []
+    "n_resamples": 5,
+    "delta_cost_mean": -0.01644359464627152,
+    "delta_cost_std": 0.013072018841405127,
+    "claim": "no_difference",
+    "mean_k_by_zone_type": {
+      "airport": 4.731553056921996,
+      "downtown": 4.3289725269195936,
+      "midtown": 11.495811636857596,
+      "new_city": 5.48283570174038,
+      "suburb": 5.767788196359625
+    },
+    "failure_case_trip_ids": [
+      130462,
+      130475,
+      130479
+    ],
+    "failure_reasons": [
+      "Trip 130462 was a false positive (actual=0, p_fail=1.000); the local vote overestimated risk: 3/3 neighbours failed, their stored consensus ranged 1.00–1.00, yet this trip succeeded. The nearest training records were 110404 (actual=1, consensus=1.00), 105970 (actual=1, consensus=1.00), 113185 (actual=1, consensus=1.00); 3/3 shared its pickup-zone type. This is an overconfident local signal that missed this trip's exception; neighbor similarity describes the prediction error but cannot establish the trip's causal outcome.",
+      "Trip 130475 was a false positive (actual=0, p_fail=1.000); the local vote overestimated risk: 3/3 neighbours failed, their stored consensus ranged 1.00–1.00, yet this trip succeeded. The nearest training records were 122304 (actual=1, consensus=1.00), 129191 (actual=1, consensus=1.00), 124316 (actual=1, consensus=1.00); 3/3 shared its pickup-zone type. This is an overconfident local signal that missed this trip's exception; neighbor similarity describes the prediction error but cannot establish the trip's causal outcome.",
+      "Trip 130479 was a false positive (actual=0, p_fail=1.000); the local vote overestimated risk: 3/3 neighbours failed, their stored consensus ranged 1.00–1.00, yet this trip succeeded. The nearest training records were 112235 (actual=1, consensus=1.00), 102606 (actual=1, consensus=1.00), 124320 (actual=1, consensus=1.00); 3/3 shared its pickup-zone type. This is an overconfident local signal that missed this trip's exception; neighbor similarity describes the prediction error but cannot establish the trip's causal outcome."
+    ],
+    "k_grid": [
+      3,
+      5,
+      9,
+      15,
+      25
+    ],
+    "local_neighbourhood_size": 30,
+    "prediction_neighbours": 3,
+    "threshold": 0.2,
+    "cost_definition": "(4*FN + FP)/n",
+    "fold_results": [
+      {
+        "fold": 1,
+        "train_n": 19623,
+        "validation_n": 2615,
+        "train_end": "2026-07-25T21:42:49",
+        "validation_start": "2026-07-25T21:45:41",
+        "validation_end": "2026-08-05T18:51:24",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.3216633542271824,
+        "fixed_cost": 0.35372848948374763,
+        "local_k_cost": 0.3204588910133843,
+        "delta_cost_local_minus_fixed": -0.033269598470363315,
+        "local_recall_at_15": 0.5640138408304498,
+        "fixed_recall_at_15": 0.5692041522491349
+      },
+      {
+        "fold": 2,
+        "train_n": 22238,
+        "validation_n": 2615,
+        "train_end": "2026-08-05T18:51:24",
+        "validation_start": "2026-08-05T18:52:17",
+        "validation_end": "2026-08-16T05:57:33",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.3242647720118716,
+        "fixed_cost": 0.33690248565965586,
+        "local_k_cost": 0.33422562141491396,
+        "delta_cost_local_minus_fixed": -0.0026768642447418944,
+        "local_recall_at_15": 0.5490196078431373,
+        "fixed_recall_at_15": 0.5561497326203209
+      },
+      {
+        "fold": 3,
+        "train_n": 24853,
+        "validation_n": 2615,
+        "train_end": "2026-08-16T05:57:33",
+        "validation_start": "2026-08-16T06:00:22",
+        "validation_end": "2026-08-26T09:53:47",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.3222146219772261,
+        "fixed_cost": 0.312810707456979,
+        "local_k_cost": 0.3089866156787763,
+        "delta_cost_local_minus_fixed": -0.0038240917782026984,
+        "local_recall_at_15": 0.5756013745704467,
+        "fixed_recall_at_15": 0.5738831615120275
+      },
+      {
+        "fold": 4,
+        "train_n": 27468,
+        "validation_n": 2615,
+        "train_end": "2026-08-26T09:53:47",
+        "validation_start": "2026-08-26T09:55:22",
+        "validation_end": "2026-09-05T08:19:31",
+        "best_fixed_k": 9,
+        "fixed_k_training_loo_cost": 0.31877093344983254,
+        "fixed_cost": 0.3151051625239006,
+        "local_k_cost": 0.2956022944550669,
+        "delta_cost_local_minus_fixed": -0.019502868068833668,
+        "local_recall_at_15": 0.59375,
+        "fixed_recall_at_15": 0.6011029411764706
+      },
+      {
+        "fold": 5,
+        "train_n": 30083,
+        "validation_n": 2615,
+        "train_end": "2026-09-05T08:19:31",
+        "validation_start": "2026-09-05T08:23:59",
+        "validation_end": "2026-09-15T23:51:33",
+        "best_fixed_k": 15,
+        "fixed_k_training_loo_cost": 0.31632483462420635,
+        "fixed_cost": 0.3326959847036329,
+        "local_k_cost": 0.30975143403441685,
+        "delta_cost_local_minus_fixed": -0.022944550669216024,
+        "local_recall_at_15": 0.6025641025641025,
+        "fixed_recall_at_15": 0.5961538461538461
+      }
+    ],
+    "interpretation": "midtown has the highest mean selected k_i (11.50), while downtown has the lowest (4.33). This is a descriptive difference in locally selected neighbourhood sizes, not evidence of a causal zone effect."
   },
   "segment_interpretations": {
     "0": "Cluster 0, frequent riders: 836 customers (15.5%); average 13.73 requests, failure rate 22.4%, fare EGP 99.0, distance 10.3 km.",
@@ -100,10 +220,34 @@
   },
   "review_disagreements": [
     {
-      "review_id": null,
-      "nb_pred": "",
-      "svm_pred": "",
-      "why": ""
+      "review_id": "4dd8d3086e",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes latches onto dish-name words and isolated positive terms; SVM gives more weight to explicit overall disappointment."
+    },
+    {
+      "review_id": "a214daaeb0",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes notices freshness and fries vocabulary; SVM gives stronger weight to repeated soggy, greasy, and just-okay cues."
+    },
+    {
+      "review_id": "9cd880edeb",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes leans on favorable food comments, whereas SVM weighs repeated service delays and the staff's failure to apologize more heavily."
+    },
+    {
+      "review_id": "6c26ee6d01",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes is distracted by a positive cleanliness phrase, while SVM emphasizes repeated direct descriptions of an unclean restaurant."
+    },
+    {
+      "review_id": "7cb400f55e",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "Naive Bayes emphasizes dish names and a favorable flavor mention; SVM notices the lukewarm assessment and downgrades the review slightly."
     }
   ],
   "nn_scaling": {
@@ -208,19 +352,19 @@
       "total_cost": 9175.0,
       "est_benefit": {
         "no_action": 0.0,
-        "top_risk_contact": 4398.249921,
-        "cost_aware": 10958.758332,
-        "proposed": 11716.41026
+        "top_risk_contact": 4398.932239,
+        "cost_aware": 10993.509105,
+        "proposed": 11735.0529
       }
     },
     "segments_analysis": {
       "validation": "recent_labelled_with_trips_only_history",
-      "policy_without_segments_sim": 8385.5,
-      "policy_with_segments_sim": 8123.5,
-      "difference": -262.0,
-      "difference_std": 125.6772,
+      "policy_without_segments_sim": 8499.5,
+      "policy_with_segments_sim": 8204.5,
+      "difference": -295.0,
+      "difference_std": 112.1742,
       "claim": "hurts",
-      "explanation": "Evaluating on recent_labelled with pre-period trips history produced a simulated benefit difference of -262.00 EGP (std 125.68 EGP), exceeding two standard deviations below zero (hurts) because arbitrary cluster IDs do not change the fixed action effectiveness rules.",
+      "explanation": "Evaluating on recent_labelled with pre-period trips history produced a simulated benefit difference of -295.00 EGP (std 112.17 EGP), exceeding two standard deviations below zero (hurts) because arbitrary cluster IDs do not change the fixed action effectiveness rules.",
       "segment_table": [
         {
           "cluster": -1,
@@ -257,14 +401,14 @@
     "calibration": {
       "method": "isotonic",
       "split": "chronological_50_50_split_of_recent_labelled",
-      "brier_before": 0.079761,
-      "brier_after": 0.077963
+      "brier_before": 0.079132,
+      "brier_after": 0.077425
     },
     "uncertainty": {
       "metric": "recall_at_15",
-      "point": 0.662316,
-      "ci_low": 0.622776,
-      "ci_high": 0.693669,
+      "point": 0.659054,
+      "ci_low": 0.62632,
+      "ci_high": 0.690186,
       "method": "bootstrap",
       "n_resamples": 200
     },
@@ -273,8 +417,8 @@
       "miss_rate": {
         "airport": 0.026316,
         "downtown": 0.304878,
-        "midtown": 0.845714,
-        "new_city": 0.111111,
+        "midtown": 0.868571,
+        "new_city": 0.101449,
         "suburb": 0.09009
       },
       "worst_group": "midtown"

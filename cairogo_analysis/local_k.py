@@ -11,6 +11,7 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.model_selection import TimeSeriesSplit
+from sklearn.metrics import roc_auc_score, brier_score_loss
 
 from .feature_repairs import repair_fare_units
 
@@ -143,7 +144,7 @@ def _claim_from_deltas(deltas):
     elif mean_delta > 2.0 * std_delta:
         claim = 'worse'
     else:
-        claim = 'no difference'
+        claim = 'no_difference'
     return mean_delta, std_delta, claim
 
 
@@ -163,29 +164,28 @@ def _relative_feature_difference(request_value, neighbour_values):
 
 
 def _failure_explanation(case):
-    risk_values = [item['consensus'] for item in case['neighbours']]
-    if all(v >= THRESHOLD for v in risk_values):
-        risk_text = 'its 3 nearest neighbours all had consensus at or above the 0.2 threshold'
-    elif all(v < THRESHOLD for v in risk_values):
-        risk_text = 'its 3 nearest neighbours all had consensus below the 0.2 threshold'
+    neighbours = case['neighbours']
+    failed = sum(item['actual_failure'] for item in neighbours)
+    consensus_values = [item['consensus'] for item in neighbours]
+    risk_span = f"{min(consensus_values):.2f}–{max(consensus_values):.2f}"
+    zone_matches = case['same_zone_neighbours']
+    neighbour_records = ', '.join(
+        f"{item['trip_id']} (actual={item['actual_failure']}, consensus={item['consensus']:.2f})"
+        for item in neighbours
+    )
+    if case['actual'] == 0:
+        signal = (f"the local vote overestimated risk: {failed}/{len(neighbours)} neighbours failed, "
+                  f"their stored consensus ranged {risk_span}, yet this trip succeeded")
     else:
-        risk_text = 'its 3 nearest neighbours straddled the 0.2 threshold'
-
-    available = [(n, v) for n, v in case['feature_differences'].items() if v is not None]
-    if available:
-        feature, v = max(available, key=lambda p: p[1]['relative_difference'])
-        feature_text = (
-            f"its {feature} ({v['request_value']:.3g}) was "
-            f"{v['relative_difference'] * 100:.0f}% away from the neighbour median "
-            f"({v['neighbour_median']:.3g})"
-        )
-    else:
-        feature_text = 'there was too little numeric data to compare it with its neighbours'
-
+        signal = (f"the local vote underestimated risk: {failed}/{len(neighbours)} neighbours failed, "
+                  f"their stored consensus ranged {risk_span}, yet this trip failed")
     return (
-        f"Trip {case['trip_id']} was a {case['error_type']} "
-        f"(actual {case['actual']}, p_fail {case['p_fail']:.3f}) because {risk_text}, "
-        f"and {feature_text}."
+        f"Trip {case['trip_id']} was a {case['error_type']} (actual={case['actual']}, "
+        f"p_fail={case['p_fail']:.3f}); {signal}. "
+        f"The nearest training records were {neighbour_records}; "
+        f"{zone_matches}/{len(neighbours)} shared its pickup-zone type. "
+        "This is an overconfident local signal that missed this trip's exception; neighbor similarity "
+        "describes the prediction error but cannot establish the trip's causal outcome."
     )
 
 def run_local_k_experiment(data_dir='data', results_path='results.json'):
@@ -211,6 +211,8 @@ def run_local_k_experiment(data_dir='data', results_path='results.json'):
     fold_results = []
     failure_cases = []
     mean_k_by_zone = {}
+    validation_labels = []
+    validation_probabilities = []
 
     for fold_number, (train_idx, valid_idx) in enumerate(splitter.split(data), start=1):
         train, valid = data.iloc[train_idx], data.iloc[valid_idx]
@@ -245,6 +247,8 @@ def run_local_k_experiment(data_dir='data', results_path='results.json'):
         fixed_probability = y_train[
             valid_neighbours[:, :best_fixed_k]
         ].mean(axis=1)
+        validation_labels.extend(y_valid.tolist())
+        validation_probabilities.extend(local_probability.tolist())
         local_cost = _cost(y_valid, local_probability)
         fixed_cost = _cost(y_valid, fixed_probability)
         fold_results.append({
@@ -341,6 +345,18 @@ def run_local_k_experiment(data_dir='data', results_path='results.json'):
 
     failure_ids = [case['trip_id'] for case in failure_cases]
     failure_reasons = [_failure_explanation(case) for case in failure_cases]
+    validation_y = np.asarray(validation_labels, dtype=int)
+    validation_p = np.asarray(validation_probabilities, dtype=float)
+    validation_cost = float(
+        COST_FN * np.sum((validation_y == 1) & (validation_p < THRESHOLD))
+        + np.sum((validation_y == 0) & (validation_p >= THRESHOLD))
+    )
+    validation_metrics = {
+        'auc': float(roc_auc_score(validation_y, validation_p)),
+        'recall_at_15': _recall_at_15(validation_y, validation_p),
+        'brier': float(brier_score_loss(validation_y, validation_p)),
+        'cost': validation_cost,
+    }
     summary = {
         'k_selected_on': 'train_only', 'n_resamples': len(fold_results),
         'delta_cost_mean': delta_mean, 'delta_cost_std': delta_std, 'claim': claim,
@@ -355,6 +371,7 @@ def run_local_k_experiment(data_dir='data', results_path='results.json'):
     results_path = Path(results_path)
     results = json.loads(results_path.read_text(encoding='utf-8'))
     results['local_k'] = summary
+    results.setdefault('validation', {})['local_k'] = validation_metrics
     results_path.write_text(
         json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
     )
