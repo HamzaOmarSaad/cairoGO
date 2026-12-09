@@ -100,10 +100,34 @@
   },
   "review_disagreements": [
     {
-      "review_id": null,
-      "nb_pred": "",
-      "svm_pred": "",
-      "why": ""
+      "review_id": "9cd880edeb",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes may focus on the good food comments. SVM may focus more on the long waits and poor service."
+    },
+    {
+      "review_id": "4dd8d3086e",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes may notice the dish names and a few good comments. SVM may focus more on the overall bad experience."
+    },
+    {
+      "review_id": "6c26ee6d01",
+      "nb_pred": "Very good",
+      "svm_pred": "Very bad",
+      "why": "Naive Bayes may see the word clean as positive. SVM may focus on the many complaints about dirt."
+    },
+    {
+      "review_id": "7cb400f55e",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "Naive Bayes may focus on the good flavor comments. SVM may focus more on the salty pizza and strange service."
+    },
+    {
+      "review_id": "a214daaeb0",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes may notice that the burger tasted fresh. SVM may focus more on the soggy fries and greasy food."
     }
   ],
   "nn_scaling": {
@@ -123,79 +147,7 @@
     "scaled": true,
     "silhouette": 0.3169294354061723,
     "stability_ari": 0.9889040889259011,
-    "stability_method": "mean ARI between selected labels and KMeans reruns for seeds [7, 17, 99, 2026, 2718]",
-    "candidate_diagnostics": [
-      {
-        "k": 2,
-        "silhouette": 0.30660650978104054,
-        "min_cluster_share": 0.28526471677156606,
-        "max_cluster_share": 0.7147352832284339,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 3,
-        "silhouette": 0.2929920474120788,
-        "min_cluster_share": 0.19270640503517217,
-        "max_cluster_share": 0.5566456867826731,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 4,
-        "silhouette": 0.3169294354061723,
-        "min_cluster_share": 0.15475749722325063,
-        "max_cluster_share": 0.4657534246575342,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 5,
-        "silhouette": 0.2746974897274529,
-        "min_cluster_share": 0.08774527952610145,
-        "max_cluster_share": 0.3287671232876712,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 6,
-        "silhouette": 0.2898422749425008,
-        "min_cluster_share": 0.06053313587560163,
-        "max_cluster_share": 0.3059977786005183,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 7,
-        "silhouette": 0.2808917681578745,
-        "min_cluster_share": 0.058126619770455384,
-        "max_cluster_share": 0.2471306923361718,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 8,
-        "silhouette": 0.27659940988209913,
-        "min_cluster_share": 0.04627915586819696,
-        "max_cluster_share": 0.21566086634579784,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 9,
-        "silhouette": 0.2866494273990891,
-        "min_cluster_share": 0.035357275083302483,
-        "max_cluster_share": 0.20048130322102925,
-        "valid_size_constraints": true
-      },
-      {
-        "k": 10,
-        "silhouette": 0.278520021965434,
-        "min_cluster_share": 0.028693076638282116,
-        "max_cluster_share": 0.18048870788596816,
-        "valid_size_constraints": true
-      }
-    ],
-    "cluster_sizes": {
-      "0": 836,
-      "1": 2516,
-      "2": 1105,
-      "3": 945
-    },
-    "unit_repair": "Shared repair function applied; trips.csv ends 2026-09-01, before the 2026-09-02 switch, so no est_fare values changed."
+    "stability_method": "mean ARI between selected labels and KMeans reruns for seeds [7, 17, 99, 2026, 2718]"
   },
   "decision": {
     "rules_version": "V4",
