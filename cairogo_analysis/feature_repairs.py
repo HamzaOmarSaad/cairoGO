@@ -28,8 +28,10 @@ def repair_fare_units(frame, fare_col='est_fare', timestamp_col='request_ts', co
     default so source frames remain unchanged.
     """
     repaired = frame.copy() if copy else frame
+
     if fare_col not in repaired or timestamp_col not in repaired:
         return repaired
+    
     timestamps = pd.to_datetime(repaired[timestamp_col], errors='coerce')
     fares = pd.to_numeric(repaired[fare_col], errors='coerce')
     changed = timestamps >= FARE_UNIT_CHANGE_DATE

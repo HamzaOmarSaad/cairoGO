@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import joblib
 import pandas as pd
+import sklearn
 from sklearn.base import clone
 from sklearn.pipeline import Pipeline
 
@@ -13,6 +14,11 @@ from .feature_repairs import repair_fare_units, repair_zone_names
 def run_holdout_prediction(context, data_dir='data', results_path='results.json',
                            predictions_path='holdout_predictions.csv'):
     """Estimate holdout recall from validation and score every public holdout row."""
+    if sklearn.__version__ != '1.8.0':
+        raise RuntimeError(
+            f"The prediction artifact contract requires scikit-learn 1.8.0; "
+            f"found {sklearn.__version__}."
+        )
     data_path = Path(data_dir)
     features = context['features']
     target = context['target']
